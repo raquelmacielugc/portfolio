@@ -25,8 +25,8 @@ section{padding:4.5rem 0}
 .btn{display:inline-block;font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:.9rem;letter-spacing:.04em;text-decoration:none;text-align:center;padding:.9rem 1.4rem;border:3px solid var(--ink);background:var(--c);color:var(--w);border-radius:14px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
 .btn.alt{background:var(--w);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
-/* contagem regressiva da Black Friday */
-/* selo da Black Friday dentro da barra do menu */
+/* contagem regressiva (Natal, Black Friday...) */
+/* selo da contagem regressiva dentro da barra do menu */
 .bf{display:flex;align-items:center;gap:.55rem;flex:none;background:var(--w);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.35);padding:.25rem .75rem .25rem .3rem;transform:rotate(-4deg);text-transform:uppercase}
 .bf[hidden]{display:none}
 .bf-n{background:var(--ink);color:var(--w);font-family:'Archivo Black',sans-serif;font-size:1.35rem;line-height:1.25;padding:0 .45rem}
@@ -499,8 +499,8 @@ var GALERIA = [
   {"foto": "g7", "alt": "Raquel com um pincel de maquiagem e um estojo rosa", "w": 600, "h": 800}
 ];
 
-/* Black Friday: data da contagem regressiva (mês de 1 a 12). O número de dias se atualiza sozinho todo dia */
-var BLACK_FRIDAY = {ano:2026, mes:11, dia:27};
+/* Contagem regressiva do selo no topo: nome da data, artigo ("o" Natal, "a" Black Friday) e dia (mês de 1 a 12). O número de dias se atualiza sozinho todo dia; depois da data, o selo some */
+var CONTAGEM = {nome:"Natal", artigo:"o", ano:2026, mes:12, dia:25};
 
 /* Serviços */
 /* Serviços: tipo = UGC (a marca usa o conteúdo) ou PUBLI (vai no meu perfil); destino = para onde o conteúdo vai */
@@ -602,13 +602,13 @@ var tContagem;
 function contagem(){
   clearTimeout(tContagem);
   var hoje = new Date(); hoje.setHours(0,0,0,0);
-  var alvo = new Date(BLACK_FRIDAY.ano, BLACK_FRIDAY.mes-1, BLACK_FRIDAY.dia);
+  var alvo = new Date(CONTAGEM.ano, CONTAGEM.mes-1, CONTAGEM.dia);
   var d = Math.round((alvo-hoje)/86400000), box = $("bf");
   if(d<0){box.hidden = true}
   else{
     box.hidden = false;
-    $("bfN").textContent = d===0 ? "Hoje" : d;
-    $("bfT").innerHTML = (d===0 ? "é dia de" : (d===1 ? "dia para a" : "dias para a"))+"<b>Black Friday</b>";
+    $("bfN").textContent = d===0 ? "🎄" : d;
+    $("bfT").innerHTML = (d===0 ? "hoje é" : (d===1 ? "dia para "+CONTAGEM.artigo : "dias para "+CONTAGEM.artigo))+"<b>"+CONTAGEM.nome+"</b>";
   }
   var amanha = new Date(); amanha.setHours(24,0,5,0);
   tContagem = setTimeout(contagem, amanha-new Date());
